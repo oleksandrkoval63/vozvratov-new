@@ -1,0 +1,110 @@
+// Заголовки, загальні БЕМ блоки та інше...
+h1,
+h2,
+h3,
+h4 {
+   text-transform: uppercase;
+   font-family: "Open Sans", sans-serif;
+   font-weight: 400;
+}
+h1.title_component {
+   line-height: 110%;
+   @include adaptiveValue("font-size", 48, 28);
+}
+h3.title_component {
+   line-height: normal;
+   @include adaptiveValue("font-size", 32, 26);
+}
+h2.title_component {
+   text-align: center;
+   line-height: normal;
+   @include adaptiveValue("font-size", 42, 26);
+}
+h4.title_component {
+   @include adaptiveValue("font-size", 24, 14);
+}
+
+section {
+   &:nth-child(n + 2) {
+      @include adaptiveValue("padding-bottom", 100, 45);
+   }
+}
+
+/* контейнер */
+.advantages {
+   background: $backBlack;
+   padding: 72px 20px 0;
+}
+.adv-title {
+   max-width: 1180px;
+   margin: 0 auto;
+   text-align: center;
+}
+.ring {
+   fill: rgba(0, 0, 0, 0.1);
+   stroke: rgba(255, 255, 255, 0.1);
+   stroke-width: 1;
+}
+/* SVG растягиваем по ширине — всё внутри масштабируется синхронно */
+.adv-svg {
+   display: block;
+   width: 100%;
+   height: auto;
+   max-width: 1180px;
+   margin: 0 auto;
+}
+
+/* показываем соответствующую сцену */
+.adv-svg--mobile {
+   display: none;
+}
+@media (max-width: 860px) {
+   .advantages {
+      padding: 48px 16px 64px;
+   }
+   .adv-svg--desktop {
+      display: none;
+   }
+   .adv-svg--mobile {
+      display: block;
+   }
+}
+.num {
+   color: rgba(255, 255, 255, 0.5);
+   @include adaptiveValue("font-size", 24, 16);
+}
+.card {
+   max-width: toRem(337);
+   overflow: visible;
+   h3 {
+      margin: 5px 0 10px;
+      @include adaptiveValue("font-size", 32, 18);
+   }
+}
+.text {
+   line-height: normal;
+   @include adaptiveValue("font-size", 18, 9);
+}
+
+.wrapper {
+   position: relative;
+
+   .top-circle {
+      display: none;
+      position: absolute;
+      top: 0;
+      left: 0;
+      transform: translate(-50%, -50%);
+      height: 100%;
+      width: 100%;
+      z-index: -1;
+      img {
+         width: 100%;
+         height: 100%;
+         object-fit: contain;
+      }
+      @media (max-width: $mobile) {
+         display: block;
+      }
+   }
+}
